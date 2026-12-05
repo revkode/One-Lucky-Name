@@ -200,6 +200,12 @@ export default function App() {
           </div>
         </header>
 
+        <div className="max-w-6xl mx-auto space-y-6 lg:hidden">
+          <div className="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+            Go to 'Participants' area towards the bottom to customize your names.
+          </div>
+        </div>
+
         {/* Main Workspace */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Stage: Wheel or Duck Race */}
@@ -241,7 +247,7 @@ export default function App() {
                     type="button"
                     onClick={handleStartRecording}
                     disabled={validCount === 0}
-                    className="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white text-sm font-bold cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-sm font-bold cursor-pointer"
                   >
                     Start Recording
                   </button>
@@ -265,6 +271,8 @@ export default function App() {
                 />
                 Remove winner after round
               </label>
+
+              <small>*Pressing 'Start Recording' also starts the game.</small> 
             </div>
           </div>
 
@@ -362,6 +370,7 @@ export default function App() {
                 placeholder="Paste names here..."
                 className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-sm focus:outline-none focus:border-sky-500"
               />
+              <small>*Pressing '+Img' allows you to append a icon to the duck.</small>
             </div>
           </div>
         </div>
@@ -392,6 +401,10 @@ export default function App() {
           </div>
         )}
       </div>
+
+      <footer className="mt-8 py-4 text-center text-sm text-slate-500 dark:text-slate-400">
+        Made with the help of Gemini ✨
+      </footer>
     </div>
   );
 }

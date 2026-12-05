@@ -738,25 +738,32 @@ export default function DuckRace({
         <button
           type="button"
           onClick={() => setSoundEnabled((prev) => !prev)}
-          className="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold"
+          className="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold"
           title="Toggle race sound effects"
         >
           {soundEnabled ? "Sound: On" : "Sound: Muted"}
         </button>
 
-        <select
-          value={durationSec}
-          onChange={(e) => setDurationSec(Number(e.target.value))}
-          disabled={isBusy}
-          aria-label="Race duration"
-          className="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-semibold"
-        >
-          {DURATION_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
-              {opt.label}
-            </option>
-          ))}
-        </select>
+        <div className="relative inline-block">
+          <select
+            value={durationSec}
+            onChange={(e) => setDurationSec(Number(e.target.value))}
+            disabled={isBusy}
+            aria-label="Race duration"
+            className="w-full appearance-none pl-3 pr-10 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 dark:bg-slate-800 font-semibold"
+          >
+            {DURATION_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+          <div className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-500 dark:text-slate-400">
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+          </div>
+        </div>
 
         <button
           type="button"

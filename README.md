@@ -1,4 +1,8 @@
-# React + Vite
+# One Lucky Name
+
+Pick a random winner with a customizable duck race or wheel. Made with help of Gemini.
+
+## React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
