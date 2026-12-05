@@ -370,7 +370,9 @@ export default function App() {
                 placeholder="Paste names here..."
                 className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-sm focus:outline-none focus:border-sky-500"
               />
-              <small>*Pressing '+Img' allows you to append a icon to the duck.</small>
+              {mode === "duck" && (
+                <small>*Pressing '+Img' allows you to append a icon to the duck.</small>
+              )}
             </div>
           </div>
         </div>
