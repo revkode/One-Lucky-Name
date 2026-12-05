@@ -9,6 +9,8 @@ function makeParticipant(name = "", avatar = null, previewUrl = null) {
   return { id: nextId++, name, avatar, previewUrl };
 }
 
+const MAX_PARTICIPANTS = 50;
+
 const DEFAULT_PARTICIPANTS = [
   makeParticipant("Alice"),
   makeParticipant("Bob"),
@@ -46,8 +48,8 @@ export default function App() {
   const validCount = participants.filter((p) => p.name.trim()).length;
 
   function syncFromBulkText(text) {
-    setBulkText(text);
-    const lines = text.split("\n");
+    const lines = text.split("\n").slice(0, MAX_PARTICIPANTS);
+    setBulkText(lines.join("\n"));
     setParticipants((prev) =>
       lines.map((line, idx) => {
         const existing = prev[idx];
@@ -68,6 +70,7 @@ export default function App() {
 
   function addParticipant() {
     setParticipants((prev) => {
+      if (prev.length >= MAX_PARTICIPANTS) return prev;
       const updated = [...prev, makeParticipant("")];
       setBulkText(updated.map((p) => p.name).join("\n"));
       return updated;
@@ -280,7 +283,7 @@ export default function App() {
           <div className="lg:col-span-4 bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-5">
             <div className="flex items-center justify-between">
               <h2 className="font-bold text-lg">
-                Participants ({validCount})
+                Participants ({validCount}/{MAX_PARTICIPANTS})
               </h2>
 
               {mode === "duck" && (
@@ -353,10 +356,14 @@ export default function App() {
             <button
               type="button"
               onClick={addParticipant}
-              className="w-full py-2 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-400 dark:hover:border-slate-500 hover:text-slate-800 dark:hover:text-slate-200 text-sm font-bold cursor-pointer"
+              disabled={participants.length >= MAX_PARTICIPANTS}
+              className="w-full py-2 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-400 dark:hover:border-slate-500 hover:text-slate-800 dark:hover:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-bold cursor-pointer"
             >
-              + Add Participant
+              {participants.length >= MAX_PARTICIPANTS
+                ? `Maximum ${MAX_PARTICIPANTS} Participants Reached`
+                : "+ Add Participant"}
             </button>
+
 
             {/* Quick Bulk Paste */}
             <div className="space-y-1.5">
