@@ -276,9 +276,9 @@ export default function App() {
               </label>
 
               {mode === "duck" ? (
-                <small>*Pressing 'Start Recording' starts the duck race; afterwards, press 'Stop & Download' to get a copy of your recording.</small>
+                <small>Pressing 'Start Recording' starts the duck race; afterwards, press 'Stop & Download' to get a copy of your recording.</small>
               ) : (
-                <small>*Pressing 'Start Recording' spins the wheel; afterwards, press 'Stop & Download' to get a copy of your recording.</small>
+                <small>Pressing 'Start Recording' spins the wheel; afterwards, press 'Stop & Download' to get a copy of your recording.</small>
               )}
             </div>
           </div>
@@ -382,7 +382,7 @@ export default function App() {
                 className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-sm focus:outline-none focus:border-sky-500"
               />
               {mode === "duck" && (
-                <small>*Pressing '+Img' allows you to append a icon to the duck.</small>
+                <small>Pressing '+Img' allows you to append a icon to the duck.</small>
               )}
             </div>
           </div>
