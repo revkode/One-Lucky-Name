@@ -234,8 +234,7 @@ export default function App() {
 
             {/* Recording Bar */}
             <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-
+              <div className="flex flex-col sm:flex-row sm:items-center items-stretch gap-2">
                 <div className="relative inline-block">
                   <select
                     value={recordingFormat}
@@ -259,7 +258,7 @@ export default function App() {
                     type="button"
                     onClick={handleStartRecording}
                     disabled={validCount === 0}
-                    className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-sm font-bold"
+                    className="px-4 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-sm font-bold"
                   >
                     Start Recording
                   </button>
