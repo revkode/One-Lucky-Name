@@ -416,7 +416,15 @@ export default function App() {
       </div>
 
       <footer className="mt-8 py-4 text-center text-sm text-slate-500 dark:text-slate-400">
-        <span>Made with the help of Gemini ✨</span>
+        <span className="mx-2">•</span>
+        <a
+          href="https://buymeacoffee.com/revkode"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
+        >
+          Buy Me A Coffee
+        </a>
         <span className="mx-2">•</span>
         <a
           href="https://github.com/revkode/One-Lucky-Name/discussions/1"
@@ -426,6 +434,8 @@ export default function App() {
         >
           Feedback &amp; Bugs
         </a>
+        <span className="mx-2">•</span>
+        <span>Made with the help of Gemini ✨</span>
       </footer>
     </div>
   );
