@@ -416,7 +416,16 @@ export default function App() {
       </div>
 
       <footer className="mt-8 py-4 text-center text-sm text-slate-500 dark:text-slate-400">
-        Made with the help of Gemini ✨
+        <span>Made with the help of Gemini ✨</span>
+        <span className="mx-2">•</span>
+        <a
+          href="https://github.com/revkode/One-Lucky-Name/discussions/1"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
+        >
+          Feedback &amp; Bugs
+        </a>
       </footer>
     </div>
   );
