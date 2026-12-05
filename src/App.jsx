@@ -155,7 +155,7 @@ export default function App() {
                 One Lucky Name
               </h1>
               <p className="text-sm text-slate-500 dark:text-slate-400">
-                Pick a random winner with a customizable duck race or wheel
+                Draw a lucky winner using a customizable duck race or wheel.
               </p>
             </div>
           </div>
@@ -275,7 +275,11 @@ export default function App() {
                 Remove winner after round
               </label>
 
-              <small>*Pressing 'Start Recording' also starts the game.</small> 
+              {mode === "duck" ? (
+                <small>*Pressing 'Start Recording' starts the duck race; afterwards, press 'Stop & Download' to get a copy of your recording.</small>
+              ) : (
+                <small>*Pressing 'Start Recording' spins the wheel; afterwards, press 'Stop & Download' to get a copy of your recording.</small>
+              )}
             </div>
           </div>
 

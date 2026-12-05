@@ -1,6 +1,8 @@
 # One Lucky Name
 
-Pick a random winner with a customizable duck race or wheel. Made with help of Gemini.
+Draw a lucky winner using a customizable duck race or wheel.
+
+<sub>Made with help of Gemini.</sub>
 
 ## React + Vite
 
