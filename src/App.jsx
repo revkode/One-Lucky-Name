@@ -416,7 +416,6 @@ export default function App() {
       </div>
 
       <footer className="mt-8 py-4 text-center text-sm text-slate-500 dark:text-slate-400">
-        <span className="mx-2">•</span>
         <a
           href="https://buymeacoffee.com/revkode"
           target="_blank"
