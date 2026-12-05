@@ -235,22 +235,31 @@ export default function App() {
             {/* Recording Bar */}
             <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <select
-                  value={recordingFormat}
-                  onChange={(e) => setRecordingFormat(e.target.value)}
-                  disabled={isRecording}
-                  className="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm font-medium"
-                >
-                  <option value="video">Record Video (MP4/WebM)</option>
-                  <option value="gif">Record Animated GIF</option>
-                </select>
+
+                <div className="relative inline-block">
+                  <select
+                    value={recordingFormat}
+                    onChange={(e) => setRecordingFormat(e.target.value)}
+                    disabled={isRecording}
+                    className="w-full appearance-none pl-3 pr-10 py-2 rounded-xl border border-slate-300 dark:border-slate-700 dark:bg-slate-800 font-semibold"
+                  >
+                    <option value="video">Record Video (MP4/WebM)</option>
+                    <option value="gif">Record Animated GIF</option>
+                  </select>
+                  <div className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-500 dark:text-slate-400">
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                  </div>
+                </div>
+
 
                 {!isRecording ? (
                   <button
                     type="button"
                     onClick={handleStartRecording}
                     disabled={validCount === 0}
-                    className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-sm font-bold cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-sm font-bold"
                   >
                     Start Recording
                   </button>
