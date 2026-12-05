@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <!-- Rubber duck silhouette clip path -->
+    <clipPath id="duck-clip">
+      <path d="M 38 11 C 45.5 11 50.5 16 50.5 22.5 C 50.5 26.8 48 30.2 44.5 32.2 C 49.5 34.5 53 39.2 53 44.5 C 53 51.5 45.5 56 32 56 C 18.5 56 10 51 10 43.5 C 10 38.5 12.5 34.5 16.5 32.5 C 14.5 30.5 13 28 13.5 26.5 C 14.2 24.8 18 27 21.5 29 C 24 27.8 27 27.2 30 27.2 C 27.2 25.2 25.5 22.2 25.5 18.8 C 25.5 14 31 11 38 11 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Pie-wheel colored slices clipped to duck body -->
+  <g clip-path="url(#duck-clip)">
+    <!-- Slice 1: Coral Red (Top / Head) -->
+    <path d="M 32 36 L 8 12 L 42 4 Z" fill="#FF6B6B" />
+    <!-- Slice 2: Warm Yellow (Front Head / Chest) -->
+    <path d="M 32 36 L 42 4 L 62 28 Z" fill="#FFD166" />
+    <!-- Slice 3: Mint Green (Front Belly) -->
+    <path d="M 32 36 L 62 28 L 54 60 Z" fill="#06D6A0" />
+    <!-- Slice 4: Sky Blue (Bottom Base) -->
+    <path d="M 32 36 L 54 60 L 18 62 Z" fill="#4EA8DE" />
+    <!-- Slice 5: Purple (Rear / Tail) -->
+    <path d="M 32 36 L 18 62 L 4 36 Z" fill="#9B5DE5" />
+    <!-- Slice 6: Pink (Back / Neck) -->
+    <path d="M 32 36 L 4 36 L 8 12 Z" fill="#F15BB5" />
+
+    <!-- Crisp white wheel spoke lines -->
+    <g stroke="#FFFFFF" stroke-width="1.6" opacity="0.9">
+      <line x1="32" y1="36" x2="8" y2="12" />
+      <line x1="32" y1="36" x2="42" y2="4" />
+      <line x1="32" y1="36" x2="62" y2="28" />
+      <line x1="32" y1="36" x2="54" y2="60" />
+      <line x1="32" y1="36" x2="18" y2="62" />
+      <line x1="32" y1="36" x2="4" y2="36" />
+    </g>
+  </g>
+
+  <!-- Outer duck silhouette stroke -->
+  <path
+    d="M 38 11 C 45.5 11 50.5 16 50.5 22.5 C 50.5 26.8 48 30.2 44.5 32.2 C 49.5 34.5 53 39.2 53 44.5 C 53 51.5 45.5 56 32 56 C 18.5 56 10 51 10 43.5 C 10 38.5 12.5 34.5 16.5 32.5 C 14.5 30.5 13 28 13.5 26.5 C 14.2 24.8 18 27 21.5 29 C 24 27.8 27 27.2 30 27.2 C 27.2 25.2 25.5 22.2 25.5 18.8 C 25.5 14 31 11 38 11 Z"
+    fill="none"
+    stroke="#0F172A"
+    stroke-width="2.6"
+    stroke-linejoin="round"
+  />
+
+  <!-- Center wheel hub dot -->
+  <circle cx="32" cy="36" r="4.2" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.6" />
+
+  <!-- Duck Bill -->
+  <path
+    d="M 48.5 21.5 C 53.5 21.5 58 22.8 58 25 C 58 27.2 53.2 28.2 47.8 27.2 Z"
+    fill="#F97316"
+    stroke="#0F172A"
+    stroke-width="2.2"
+    stroke-linejoin="round"
+  />
+
+  <!-- Duck Eye -->
+  <circle cx="42.5" cy="18.5" r="2.7" fill="#0F172A" />
+  <circle cx="43.3" cy="17.7" r="0.9" fill="#FFFFFF" />
+</svg>
