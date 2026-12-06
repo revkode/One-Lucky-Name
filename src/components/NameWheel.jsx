@@ -261,9 +261,38 @@ export default function NameWheel({
       ctx.fillStyle = "#111827";
       ctx.font = "700 18px system-ui, sans-serif";
 
-      const maxLabelWidth = radius - 48;
+      const hasAvatar = Boolean(participant.avatar);
+      const avatarRadius = sliceAngle < 0.32 ? 12 : 16;
+      const avatarCenterX = radius - avatarRadius - 14;
+      const labelRightX = hasAvatar
+        ? avatarCenterX - avatarRadius - 8
+        : radius - 18;
+      const maxLabelWidth = Math.max(40, labelRightX - 42);
+
+      if (hasAvatar && radius > 75) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(avatarCenterX, 0, avatarRadius, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+        ctx.drawImage(
+          participant.avatar,
+          avatarCenterX - avatarRadius,
+          -avatarRadius,
+          avatarRadius * 2,
+          avatarRadius * 2
+        );
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(avatarCenterX, 0, avatarRadius, 0, Math.PI * 2);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.stroke();
+      }
+
       const label = name.length > 18 ? `${name.slice(0, 17)}…` : name;
-      ctx.fillText(label, radius - 18, 0, maxLabelWidth);
+      ctx.fillText(label, labelRightX, 0, maxLabelWidth);
       ctx.restore();
     });
 

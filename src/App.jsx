@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import DuckRace from "./components/DuckRace";
-import NameWheel from "./components/NameWheel";
 import MinkHop from "./components/MinkHop";
+import FrogHop from "./components/FrogHop";
+import NameWheel from "./components/NameWheel";
 import { createCircularAvatar } from "./utils/createCircularAvatar";
 import { createCanvasRecorder } from "./utils/createCanvasRecorder";
 
@@ -186,6 +187,7 @@ export default function App() {
               >
                 <option value="duck">Duck Race</option>
                 <option value="mink">Mink Hop</option>
+                <option value="frog">Frog Hop</option>
                 <option value="wheel">Spin Wheel</option>
               </select>
               <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-500 dark:text-slate-400">
@@ -251,8 +253,8 @@ export default function App() {
                 soundEnabled={soundEnabled}
               />
             )}
-            {mode === "wheel" && (
-              <NameWheel
+            {mode === "mink" && (
+              <MinkHop
                 ref={gameControlRef}
                 participants={participants}
                 onWinner={handleWinnerPicked}
@@ -260,8 +262,17 @@ export default function App() {
                 soundEnabled={soundEnabled}
               />
             )}
-            {mode === "mink" && (
-              <MinkHop
+            {mode === "frog" && (
+              <FrogHop
+                ref={gameControlRef}
+                participants={participants}
+                onWinner={handleWinnerPicked}
+                darkMode={darkMode}
+                soundEnabled={soundEnabled}
+              />
+            )}
+            {mode === "wheel" && (
+              <NameWheel
                 ref={gameControlRef}
                 participants={participants}
                 onWinner={handleWinnerPicked}
@@ -342,17 +353,15 @@ export default function App() {
                 Participants ({validCount}/{MAX_PARTICIPANTS})
               </h2>
 
-              {mode === "duck" && (
-                <label className="text-xs font-bold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 px-3 py-1.5 rounded-lg">
-                  Set Image for All
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={(e) => handleApplyImageToAll(e.target.files?.[0])}
-                  />
-                </label>
-              )}
+              <label className="text-xs font-bold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 px-3 py-1.5 rounded-lg">
+                Set Image for All
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) => handleApplyImageToAll(e.target.files?.[0])}
+                />
+              </label>
             </div>
 
             {/* Individual rows with image uploaders */}
@@ -362,32 +371,30 @@ export default function App() {
                   key={p.id}
                   className="flex items-center gap-2 p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70"
                 >
-                  {mode === "duck" && (
-                    <label
-                      title="Upload custom image for this racer"
-                      className="w-9 h-9 rounded-full bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 flex items-center justify-center overflow-hidden shrink-0 hover:border-sky-500"
-                    >
-                      {p.previewUrl ? (
-                        <img
-                          src={p.previewUrl}
-                          alt={p.name}
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <span className="text-xs text-slate-400 font-bold">
-                          +Img
-                        </span>
-                      )}
-                      <input
-                        type="file"
-                        accept="image/*"
-                        className="hidden"
-                        onChange={(e) =>
-                          handleAvatarUpload(p.id, e.target.files?.[0])
-                        }
+                  <label
+                    title="Upload custom image for this racer"
+                    className="w-9 h-9 rounded-full bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 flex items-center justify-center overflow-hidden shrink-0 hover:border-sky-500"
+                  >
+                    {p.previewUrl ? (
+                      <img
+                        src={p.previewUrl}
+                        alt={p.name}
+                        className="w-full h-full object-cover"
                       />
-                    </label>
-                  )}
+                    ) : (
+                      <span className="text-xs text-slate-400 font-bold">
+                        +Img
+                      </span>
+                    )}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) =>
+                        handleAvatarUpload(p.id, e.target.files?.[0])
+                      }
+                    />
+                  </label>
 
                   <input
                     type="text"
@@ -432,11 +439,9 @@ export default function App() {
                 placeholder="Paste names here..."
                 className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-sm focus:outline-none focus:border-sky-500"
               />
-              {mode === "duck" && (
-                <small className="text-slate-500 dark:text-slate-400">
-                  Pressing &apos;+Img&apos; allows you to append a icon to the duck.
-                </small>
-              )}
+              <small className="text-slate-500 dark:text-slate-400">
+                Pressing &apos;+Img&apos; allows you to append a icon to the duck.
+              </small>
             </div>
           </div>
         </div>

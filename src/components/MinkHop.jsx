@@ -1340,19 +1340,30 @@ const MinkHop = forwardRef(function MinkHop(
 
         // Hide floating name pill on the sleeping winner since the gold Winner Banner displays it
         if (m.state !== "winner") {
-          if (m.participant.avatar) {
+          const hasAvatar = Boolean(m.participant.avatar);
+          const avR = 14;
+          const avY = -44;
+
+          if (hasAvatar) {
             ctx.save();
             ctx.beginPath();
-            ctx.arc(0, -42, 13, 0, Math.PI * 2);
+            ctx.arc(0, avY, avR, 0, Math.PI * 2);
+            ctx.closePath();
             ctx.clip();
-            ctx.drawImage(m.participant.avatar, -13, -55, 26, 26);
+            ctx.drawImage(m.participant.avatar, -avR, avY - avR, avR * 2, avR * 2);
             ctx.restore();
+
+            ctx.beginPath();
+            ctx.arc(0, avY, avR, 0, Math.PI * 2);
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = "#FFFFFF";
+            ctx.stroke();
           }
 
           const label = m.participant.name;
           ctx.font = "bold 12px system-ui, sans-serif";
           const textW = ctx.measureText(label).width;
-          const pillY = m.participant.avatar ? -66 : -42;
+          const pillY = hasAvatar ? avY - avR - 14 : -42;
 
           ctx.fillStyle = darkMode ? "rgba(15, 23, 42, 0.92)" : "rgba(255, 255, 255, 0.95)";
           ctx.beginPath();
