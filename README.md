@@ -1,6 +1,6 @@
 # One Lucky Name
 
-Draw a lucky winner using a customizable duck race or wheel.
+Turn any roster into a customizable game of luck.
 
 <sub>Made with help of Gemini.</sub>
 

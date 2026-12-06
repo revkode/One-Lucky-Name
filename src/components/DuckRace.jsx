@@ -1,3 +1,4 @@
+import GameControls from "./GameControls";
 import { useEffect, useImperativeHandle, useRef, useState } from "react";
 
 const START_X = 140;
@@ -152,6 +153,7 @@ export default function DuckRace({
   participants = [],
   onWinner,
   darkMode = false,
+  soundEnabled = true,
 }) {
   const canvasRef = useRef(null);
   const animRef = useRef(null);
@@ -171,7 +173,6 @@ export default function DuckRace({
   const [status, setStatus] = useState("idle"); // idle | countdown | racing | finished
   const [winner, setWinner] = useState(null);
   const [durationSec, setDurationSec] = useState(18);
-  const [soundEnabled, setSoundEnabled] = useState(true);
 
   const validParticipants = participants.filter((p) => p.name.trim());
   const trackLength = Math.max(800, durationSec * AVG_SPEED);
@@ -727,30 +728,29 @@ export default function DuckRace({
 
   return (
     <div className="space-y-4">
-      <canvas
-        ref={canvasRef}
-        width={860}
-        height={Math.max(440, validParticipants.length * 64)}
-        className="w-full h-auto rounded-xl border border-slate-200 dark:border-slate-700 shadow-md"
-      />
-
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={() => setSoundEnabled((prev) => !prev)}
-          className="px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold"
-          title="Toggle race sound effects"
-        >
-          {soundEnabled ? "Sound: On" : "Sound: Muted"}
-        </button>
-
+      <GameControls
+        onStart={startRace}
+        startLabel={
+          status === "countdown"
+            ? "Get Ready..."
+            : status === "racing"
+            ? "Racing..."
+            : status === "finished"
+            ? "Race Again"
+            : "Start Duck Race"
+        }
+        startDisabled={isBusy || validParticipants.length === 0}
+        accentClass="bg-sky-600 hover:bg-sky-700"
+        statusBadge={winner ? `First Across: ${winner}` : null}
+        badgeClass="bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-200 border-amber-300 dark:border-amber-800"
+      >
         <div className="relative inline-block">
           <select
             value={durationSec}
             onChange={(e) => setDurationSec(Number(e.target.value))}
             disabled={isBusy}
             aria-label="Race duration"
-            className="w-full appearance-none pl-3 pr-10 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 dark:bg-slate-800 font-semibold"
+            className="appearance-none pl-3 pr-9 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-bold"
           >
             {DURATION_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -758,42 +758,28 @@ export default function DuckRace({
               </option>
             ))}
           </select>
-          <div className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-500 dark:text-slate-400">
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-          <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
+          <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-500 dark:text-slate-400">
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
           </div>
         </div>
 
         <button
           type="button"
-          onClick={startRace}
-          disabled={isBusy || validParticipants.length === 0}
-          className="px-3 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-50 font-bold text-white"
-        >
-          {status === "countdown"
-            ? "Get Ready..."
-            : status === "racing"
-            ? "Racing..."
-            : status === "finished"
-            ? "Race Again"
-            : "Start Duck Race"}
-        </button>
-
-        <button
-          type="button"
           onClick={resetRace}
-          className="px-3 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 font-semibold text-white"
+          className="px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition"
         >
           Reset Track
         </button>
+      </GameControls>
 
-        {winner && (
-          <span className="px-4 py-2 rounded-lg bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-200 font-bold">
-            First Across: {winner}
-          </span>
-        )}
-      </div>
+      <canvas
+        ref={canvasRef}
+        width={860}
+        height={Math.max(440, validParticipants.length * 64)}
+        className="w-full h-auto rounded-xl border border-slate-200 dark:border-slate-700 shadow-md"
+      />
     </div>
   );
 }

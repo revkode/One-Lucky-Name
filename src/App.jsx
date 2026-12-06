@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import DuckRace from "./components/DuckRace";
 import NameWheel from "./components/NameWheel";
+import MinkHop from "./components/MinkHop";
 import { createCircularAvatar } from "./utils/createCircularAvatar";
 import { createCanvasRecorder } from "./utils/createCanvasRecorder";
 
@@ -19,11 +20,22 @@ const DEFAULT_PARTICIPANTS = [
 ];
 
 export default function App() {
-  const [mode, setMode] = useState("duck"); // "wheel" | "duck"
+  const [mode, setMode] = useState("duck"); // "duck" | "mink" | "wheel"
   const [participants, setParticipants] = useState(DEFAULT_PARTICIPANTS);
   const [bulkText, setBulkText] = useState("Alice\nBob\nCharlie\nDiana");
   const [winner, setWinner] = useState(null);
   const [removeWinnerAfterPick, setRemoveWinnerAfterPick] = useState(false);
+
+  // Sound state (persisted)
+  const [soundEnabled, setSoundEnabled] = useState(() => {
+    if (typeof window === "undefined") return true;
+    const saved = localStorage.getItem("soundEnabled");
+    return saved !== null ? saved === "true" : true;
+  });
+
+  useEffect(() => {
+    localStorage.setItem("soundEnabled", String(soundEnabled));
+  }, [soundEnabled]);
 
   // Dark mode state
   const [darkMode, setDarkMode] = useState(() => {
@@ -125,7 +137,7 @@ export default function App() {
         fileBaseName: `one-lucky-name-${mode}`,
       });
       setIsRecording(true);
-      // Immediately start the Duck Race or Spin Wheel
+      // Immediately start the active game mode
       gameControlRef.current?.start();
     } catch (err) {
       alert(err.message || "Recording failed.");
@@ -148,87 +160,113 @@ export default function App() {
             <img
               src="./favicon.svg"
               alt=""
-              className="w-11 h-11 shrink-0 drop-shadow-sm"
+              className="w-16 h-16"
             />
             <div className="min-w-0">
               <h1 className="text-2xl font-extrabold tracking-tight">
                 One Lucky Name
               </h1>
               <p className="text-sm text-slate-500 dark:text-slate-400">
-                Draw a lucky winner using a customizable duck race or wheel.
+                Turn any roster into a customizable game of luck.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            {/* Game Selector */}
+            <div className="relative inline-block">
+              <select
+                value={mode}
+                onChange={(e) => {
+                  setMode(e.target.value);
+                  setWinner(null);
+                }}
+                aria-label="Game mode"
+                className="appearance-none pl-3.5 pr-10 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-bold transition"
+              >
+                <option value="duck">Duck Race</option>
+                <option value="mink">Mink Hop</option>
+                <option value="wheel">Spin Wheel</option>
+              </select>
+              <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-slate-500 dark:text-slate-400">
+                <svg
+                  className="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+
+            {/* Sound On / Mute */}
+            <button
+              type="button"
+              onClick={() => setSoundEnabled((prev) => !prev)}
+              aria-label={soundEnabled ? "Mute sound" : "Unmute sound"}
+              className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-bold transition"
+            >
+              {soundEnabled ? "Sound On" : "Muted"}
+            </button>
+
+            {/* Light / Dark Mode */}
             <button
               type="button"
               onClick={() => setDarkMode((prev) => !prev)}
               aria-label="Toggle dark mode"
-              className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-bold cursor-pointer transition"
+              className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-bold transition"
             >
               {darkMode ? "Light Mode" : "Dark Mode"}
             </button>
-
-            <div className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
-              <button
-                type="button"
-                onClick={() => {
-                  setMode("duck");
-                  setWinner(null);
-                }}
-                className={`px-4 py-2 rounded-lg font-bold text-sm cursor-pointer transition ${
-                  mode === "duck"
-                    ? "bg-white dark:bg-slate-900 text-sky-700 dark:text-sky-400 shadow-sm"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                }`}
-              >
-                Duck Race
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMode("wheel");
-                  setWinner(null);
-                }}
-                className={`px-4 py-2 rounded-lg font-bold text-sm cursor-pointer transition ${
-                  mode === "wheel"
-                    ? "bg-white dark:bg-slate-900 text-indigo-700 dark:text-indigo-400 shadow-sm"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                }`}
-              >
-                Spin Wheel
-              </button>
-            </div>
           </div>
         </header>
 
-        <div className="max-w-6xl mx-auto space-y-6 lg:hidden">
-          <div className="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
-            Go to 'Participants' area towards the bottom to customize your names.
-          </div>
+        <div className="lg:hidden">
+          <a
+            href="#participants-panel"
+            className="flex items-center justify-between px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-sky-400 transition"
+          >
+            <span>Participants ({validCount}/{MAX_PARTICIPANTS})</span>
+            <span className="text-sky-600 dark:text-sky-400 font-bold">
+              Edit Names ↓
+            </span>
+          </a>
         </div>
 
         {/* Main Workspace */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left Stage: Wheel or Duck Race */}
+          {/* Left Stage: Active Game */}
           <div
             ref={stageRef}
             className="lg:col-span-8 bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col justify-between"
           >
-            {mode === "duck" ? (
+            {mode === "duck" && (
               <DuckRace
                 ref={gameControlRef}
                 participants={participants}
                 onWinner={handleWinnerPicked}
                 darkMode={darkMode}
+                soundEnabled={soundEnabled}
               />
-            ) : (
+            )}
+            {mode === "wheel" && (
               <NameWheel
                 ref={gameControlRef}
                 participants={participants}
                 onWinner={handleWinnerPicked}
                 darkMode={darkMode}
+                soundEnabled={soundEnabled}
+              />
+            )}
+            {mode === "mink" && (
+              <MinkHop
+                ref={gameControlRef}
+                participants={participants}
+                onWinner={handleWinnerPicked}
+                darkMode={darkMode}
+                soundEnabled={soundEnabled}
               />
             )}
 
@@ -246,12 +284,17 @@ export default function App() {
                     <option value="gif">Record Animated GIF</option>
                   </select>
                   <div className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-slate-500 dark:text-slate-400">
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                  </svg>
+                    <svg
+                      className="h-4 w-4"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
                   </div>
                 </div>
-
 
                 {!isRecording ? (
                   <button
@@ -266,14 +309,14 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleStopRecording}
-                    className="px-4 py-2 rounded-lg bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-white text-white dark:text-slate-900 text-sm font-bold animate-pulse cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-white text-white dark:text-slate-900 text-sm font-bold animate-pulse"
                   >
-                    Stop & Download
+                    Stop &amp; Download
                   </button>
                 )}
               </div>
 
-              <label className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 cursor-pointer">
+              <label className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
                 <input
                   type="checkbox"
                   checked={removeWinnerAfterPick}
@@ -283,23 +326,24 @@ export default function App() {
                 Remove winner after round
               </label>
 
-              {mode === "duck" ? (
-                <small>Pressing 'Start Recording' starts the duck race; afterwards, press 'Stop & Download' to get a copy of your recording.</small>
-              ) : (
-                <small>Pressing 'Start Recording' spins the wheel; afterwards, press 'Stop & Download' to get a copy of your recording.</small>
-              )}
+              <small className="text-slate-500 dark:text-slate-400">
+                The round auto-starts when the recording is started. Click <strong>Stop &amp; Download</strong> when finished.
+              </small>
             </div>
           </div>
 
           {/* Right Sidebar: Names & Custom Duck Images */}
-          <div className="lg:col-span-4 bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-5">
+          <div
+            id="participants-panel"
+            className="scroll-mt-6 lg:col-span-4 bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-5"
+          >
             <div className="flex items-center justify-between">
               <h2 className="font-bold text-lg">
                 Participants ({validCount}/{MAX_PARTICIPANTS})
               </h2>
 
               {mode === "duck" && (
-                <label className="text-xs font-bold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 px-3 py-1.5 rounded-lg cursor-pointer">
+                <label className="text-xs font-bold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/60 hover:bg-sky-100 dark:hover:bg-sky-900/60 px-3 py-1.5 rounded-lg">
                   Set Image for All
                   <input
                     type="file"
@@ -321,7 +365,7 @@ export default function App() {
                   {mode === "duck" && (
                     <label
                       title="Upload custom image for this racer"
-                      className="w-9 h-9 rounded-full bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 flex items-center justify-center overflow-hidden shrink-0 cursor-pointer hover:border-sky-500"
+                      className="w-9 h-9 rounded-full bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 flex items-center justify-center overflow-hidden shrink-0 hover:border-sky-500"
                     >
                       {p.previewUrl ? (
                         <img
@@ -356,7 +400,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => removeParticipant(p.id)}
-                    className="text-slate-400 hover:text-rose-600 px-1.5 font-bold cursor-pointer"
+                    className="text-slate-400 hover:text-rose-600 px-1.5 font-bold"
                     title="Remove"
                   >
                     ×
@@ -369,13 +413,12 @@ export default function App() {
               type="button"
               onClick={addParticipant}
               disabled={participants.length >= MAX_PARTICIPANTS}
-              className="w-full py-2 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-400 dark:hover:border-slate-500 hover:text-slate-800 dark:hover:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-bold cursor-pointer"
+              className="w-full py-2 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-400 dark:hover:border-slate-500 hover:text-slate-800 dark:hover:text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-bold"
             >
               {participants.length >= MAX_PARTICIPANTS
                 ? `Maximum ${MAX_PARTICIPANTS} Participants Reached`
                 : "+ Add Participant"}
             </button>
-
 
             {/* Quick Bulk Paste */}
             <div className="space-y-1.5">
@@ -390,7 +433,9 @@ export default function App() {
                 className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 p-2.5 text-sm focus:outline-none focus:border-sky-500"
               />
               {mode === "duck" && (
-                <small>Pressing '+Img' allows you to append a icon to the duck.</small>
+                <small className="text-slate-500 dark:text-slate-400">
+                  Pressing &apos;+Img&apos; allows you to append a icon to the duck.
+                </small>
               )}
             </div>
           </div>
@@ -415,7 +460,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setWinner(null)}
-              className="ml-2 text-slate-400 hover:text-white font-bold cursor-pointer"
+              className="ml-2 text-slate-400 hover:text-white font-bold"
             >
               ✕
             </button>
