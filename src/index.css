@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+html,
+body {
+  scroll-behavior: smooth;
+  background-color: #f8fafc; /* slate-50 */
+}
+
+html.dark,
+html.dark body {
+  background-color: #020617; /* slate-950 */
+}

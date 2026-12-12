@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="The lucky name is a winner">
+  <defs>
+    <clipPath id="clip-tl">
+      <path d="M 160,154 C 145,154 125,160 110,160 C 84,160 66,142 66,116 C 66,92 88,76 112,86 C 132,94 146,118 160,154 Z" />
+    </clipPath>
+    <clipPath id="clip-tr">
+      <path d="M 160,154 C 175,154 195,160 210,160 C 236,160 254,142 254,116 C 254,92 232,76 208,86 C 188,94 174,118 160,154 Z" />
+    </clipPath>
+    <clipPath id="clip-bl">
+      <path d="M 160,154 C 145,154 125,148 110,148 C 84,148 66,166 66,192 C 66,216 88,232 112,222 C 132,214 146,190 160,154 Z" />
+    </clipPath>
+    <clipPath id="clip-br">
+      <path d="M 160,154 C 175,154 195,148 210,148 C 236,148 254,166 254,192 C 254,216 232,232 208,222 C 188,214 174,190 160,154 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Stem anchored right under the clover center and curving down-left -->
+  <path d="M 156,158 C 154,186 146,214 134,234 L 154,238 C 166,216 170,188 166,158 Z"
+        fill="#4ea732" stroke="#263846" stroke-width="5.5" stroke-linejoin="round" />
+
+  <!-- TOP-LEFT LEAF (Yellow + Duckling) -->
+  <g>
+    <path d="M 160,154 C 145,154 125,160 110,160 C 84,160 66,142 66,116 C 66,92 88,76 112,86 C 132,94 146,118 160,154 Z"
+          fill="#f8bf26" stroke="#263846" stroke-width="5.5" stroke-linejoin="round" />
+    <g clip-path="url(#clip-tl)">
+      <path d="M 157,151 L 104,112 M 134,134 L 130,112 M 134,134 L 112,134"
+            fill="none" stroke="#263846" stroke-width="4" stroke-linecap="round" />
+      <ellipse cx="98" cy="142" rx="12" ry="8.5" fill="#ffd94a" stroke="#263846" stroke-width="2.5" />
+      <circle cx="107" cy="132" r="6.5" fill="#ffd94a" stroke="#263846" stroke-width="2.5" />
+      <polygon points="113,132 119,134 113,136" fill="#f38223" stroke="#263846" stroke-width="1.8" stroke-linejoin="round" />
+      <circle cx="109" cy="130.5" r="1.4" fill="#263846" />
+    </g>
+    <path d="M 160,154 C 145,154 125,160 110,160 C 84,160 66,142 66,116 C 66,92 88,76 112,86 C 132,94 146,118 160,154 Z"
+          fill="none" stroke="#263846" stroke-width="5.5" stroke-linejoin="round" />
+  </g>
+
+  <!-- TOP-RIGHT LEAF (Red/Coral + Otter/Ferret) -->
+  <g>
+    <path d="M 160,154 C 175,154 195,160 210,160 C 236,160 254,142 254,116 C 254,92 232,76 208,86 C 188,94 174,118 160,154 Z"
+          fill="#e74c3c" stroke="#263846" stroke-width="5.5" stroke-linejoin="round" />
+    <g clip-path="url(#clip-tr)">
+      <path d="M 163,151 L 216,112 M 186,134 L 190,112 M 186,134 L 208,134"
+            fill="none" stroke="#263846" stroke-width="4" stroke-linecap="round" />
+      <path d="M 188,103 C 194,95 206,94 216,97 L 225,93 C 229,93 231,97 227,100 L 222,103 C 221,109 213,111 205,110 L 196,113 L 194,119 L 190,119 L 191,111 Z"
+            fill="#a4683b" stroke="#263846" stroke-width="2.2" stroke-linejoin="round" />
+      <circle cx="223" cy="96" r="1.3" fill="#263846" />
+    </g>
+    <path d="M 160,154 C 175,154 195,160 210,160 C 236,160 254,142 254,116 C 254,92 232,76 208,86 C 188,94 174,118 160,154 Z"
+          fill="none" stroke="#263846" stroke-width="5.5" stroke-linejoin="round" />
+  </g>
+
+  <!-- BOTTOM-LEFT LEAF (Blue + Frog) -->
+  <g>
+    <path d="M 160,154 C 145,154 125,148 110,148 C 84,148 66,166 66,192 C 66,216 88,232 112,222 C 132,214 146,190 160,154 Z"
+          fill="#347ec6" stroke="#263846" stroke-width="5.5" stroke-linejoin="round" />
+    <g clip-path="url(#clip-bl)">
+      <path d="M 157,157 L 104,196 M 134,174 L 130,196 M 134,174 L 112,174"
+            fill="none" stroke="#263846" stroke-width="4" stroke-linecap="round" />
+      <ellipse cx="106" cy="208" rx="12" ry="7.5" fill="#52b848" stroke="#263846" stroke-width="2.4" />
+      <circle cx="99" cy="201" r="3.4" fill="#52b848" stroke="#263846" stroke-width="2" />
+      <circle cx="106" cy="200" r="3.4" fill="#52b848" stroke="#263846" stroke-width="2" />
+      <circle cx="99" cy="200.5" r="1.3" fill="#263846" />
+      <circle cx="106" cy="199.5" r="1.3" fill="#263846" />
+    </g>
+    <path d="M 160,154 C 145,154 125,148 110,148 C 84,148 66,166 66,192 C 66,216 88,232 112,222 C 132,214 146,190 160,154 Z"
+          fill="none" stroke="#263846" stroke-width="5.5" stroke-linejoin="round" />
+  </g>
+
+  <!-- BOTTOM-RIGHT LEAF (Green + Lottery/Prize Wheel) -->
+  <g>
+    <path d="M 160,154 C 175,154 195,148 210,148 C 236,148 254,166 254,192 C 254,216 232,232 208,222 C 188,214 174,190 160,154 Z"
+          fill="#55b838" stroke="#263846" stroke-width="5.5" stroke-linejoin="round" />
+    <g clip-path="url(#clip-br)">
+      <path d="M 163,157 L 216,196 M 186,174 L 190,196 M 186,174 L 208,174"
+            fill="none" stroke="#263846" stroke-width="4" stroke-linecap="round" />
+      <circle cx="192" cy="204" r="12" fill="#29b6a6" stroke="#263846" stroke-width="2.4" />
+      <path d="M 192,204 L 192,192 A 12,12 0 0,1 202.4,198 Z" fill="#ffd94a" />
+      <path d="M 192,204 L 202.4,210 A 12,12 0 0,1 192,216 Z" fill="#e74c3c" />
+      <circle cx="192" cy="204" r="12" fill="none" stroke="#263846" stroke-width="2.4" />
+      <circle cx="192" cy="204" r="2.8" fill="#ffffff" stroke="#263846" stroke-width="1.8" />
+    </g>
+    <path d="M 160,154 C 175,154 195,148 210,148 C 236,148 254,166 254,192 C 254,216 232,232 208,222 C 188,214 174,190 160,154 Z"
+          fill="none" stroke="#263846" stroke-width="5.5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Center hub -->
+  <circle cx="160" cy="154" r="8.5" fill="#263846" />
+
+  <!-- Crown with red diamond gem -->
+  <g stroke="#263846" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 124,82 L 114,46 L 140,64 L 160,36 L 180,64 L 206,46 L 196,82 Z"
+          fill="#f8c736" />
+    <rect x="122" y="79" width="76" height="12" rx="4.5" fill="#eab221" />
+    <polygon points="160,62 168,71 160,80 152,71" fill="#e74c3c" stroke-width="3.2" />
+  </g>
+
+  <!-- Curved phrase along the bottom arc -->
+  <g fill="#263846" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700">
+    <text x="64" y="226" transform="rotate(42 64 226)">the</text>
+    <text x="86" y="252" transform="rotate(26 86 252)">lucky</text>
+    <text x="128" y="268" transform="rotate(6 128 268)">name</text>
+    <text x="176" y="268" transform="rotate(-10 176 268)">is a</text>
+    <text x="208" y="254" transform="rotate(-28 208 254)">winner</text>
+  </g>
+</svg>
