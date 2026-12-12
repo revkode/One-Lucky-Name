@@ -1,0 +1,67 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Build redirect page
+        run: |
+          mkdir -p ./pages-redirect
+          cp public/googlee5d0b0b168e1cf92.html ./pages-redirect/
+          cat << 'EOF' > ./pages-redirect/index.html
+          <!doctype html>
+          <html lang="en">
+            <head>
+              <meta charset="UTF-8" />
+              <title>Redirecting to One Lucky Name</title>
+              <link rel="canonical" href="https://one-lucky-name.rkproject.workers.dev/" />
+              <meta http-equiv="refresh" content="0; url=https://one-lucky-name.rkproject.workers.dev/" />
+              <script>
+                (function () {
+                  var target = "https://one-lucky-name.rkproject.workers.dev/";
+                  if (window.location.search || window.location.hash) {
+                    target += window.location.search + window.location.hash;
+                  }
+                  window.location.replace(target);
+                })();
+              </script>
+            </head>
+            <body>
+              <p>One Lucky Name has moved to <a href="https://one-lucky-name.rkproject.workers.dev/">one-lucky-name.rkproject.workers.dev</a>.</p>
+            </body>
+          </html>
+          EOF
+          cp ./pages-redirect/index.html ./pages-redirect/404.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./pages-redirect
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
