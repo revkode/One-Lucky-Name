@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://revkode.github.io/One-Lucky-Name/sitemap.xml
+Sitemap: https://one-lucky-name.rkproject.workers.dev/sitemap.xml
